@@ -2,8 +2,8 @@
   "videos": [
     {
       "videoFile": "/images/cloud-9-promo-web.mp4",
-      "posterImage": "/images/cloud-9-promo-thumbnail-web.jpg",
-      "category": "Cloud 9 Store Opening"
+      "posterImage": "/images/cloud-9-store-2-cover.jpg",
+      "category": "Cloud 9 2nd store opening"
     },
     {
       "videoFile": "/images/Metrix low storage.mp4",
@@ -14,6 +14,11 @@
       "videoFile": "/images/Bunker Fitness low storage.mp4",
       "posterImage": "/images/img_2774.png",
       "category": "Gym Promo"
+    },
+    {
+      "videoFile": "/images/cloud-9-promo-web.mp4",
+      "posterImage": "/images/cloud-9-promo-thumbnail-web.jpg",
+      "category": "Cloud 9 Store Opening"
     },
     {
       "videoFile": "/images/Hyrox low storage.mp4",
@@ -31,11 +36,6 @@
     {
       "youtubeId": "bpLa2tmPOck",
       "category": "Fighter Promo"
-    },
-    {
-      "videoFile": "/images/cloud-9-promo-web.mp4",
-      "posterImage": "/images/cloud-9-store-2-cover.jpg",
-      "category": "Cloud 9 store opening"
     }
   ]
 }
