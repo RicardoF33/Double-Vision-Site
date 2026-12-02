@@ -31,6 +31,11 @@
     {
       "youtubeId": "bpLa2tmPOck",
       "category": "Fighter Promo"
+    },
+    {
+      "posterImage": "/images/cloud-9-store-2-cover.jpg",
+      "videoFile": "/images/cloud9_store2_promo_web_small_v2.mp4",
+      "category": "Store 2 Grand Opening"
     }
   ]
 }
