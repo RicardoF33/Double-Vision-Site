@@ -1,9 +1,9 @@
 {
   "videos": [
     {
-      "videoFile": "/images/cloud-9-promo-web.mp4",
       "posterImage": "/images/cloud-9-store-2-cover.jpg",
-      "category": "Cloud 9 2nd store opening"
+      "videoFile": "/images/cloud9_store2_promo_web_small.mp4",
+      "category": "Store 2 Opening"
     },
     {
       "videoFile": "/images/Metrix low storage.mp4",
