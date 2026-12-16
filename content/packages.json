@@ -5,7 +5,7 @@
       "price": "£800",
       "videography": "4 short form reels",
       "photography": "1 carousel",
-      "shootDays": "3 hour shoot",
+      "shootDays": "4 hour shoot",
       "contentCall": "Monthly",
       "revisions": "1 round"
     },
@@ -14,16 +14,16 @@
       "price": "£1000",
       "videography": "6 short form reels",
       "photography": "2 carousels",
-      "shootDays": "6 hour shoot",
+      "shootDays": "8 hour shoot",
       "contentCall": "Monthly",
       "revisions": "2 rounds"
     },
     {
       "name": "Accelerator",
-      "price": "£1300",
+      "price": "£1500",
       "videography": "8 short form reels",
       "photography": "2 carousels",
-      "shootDays": "8 hour shoot",
+      "shootDays": "12 hour shoot",
       "contentCall": "Monthly",
       "revisions": "2 rounds"
     }
