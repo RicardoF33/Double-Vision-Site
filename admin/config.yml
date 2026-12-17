@@ -17,6 +17,31 @@ collections:
           - {label: "Tagline", name: "tagline", widget: "string"}
           - {label: "Subtext", name: "subtext", widget: "text"}
 
+  - name: "brandstory"
+    label: "Brand Story Series"
+    files:
+      - file: "content/brandstory.json"
+        label: "Signature Offer"
+        name: "brandstory"
+        fields:
+          - {label: "Offer name", name: "label", widget: "string"}
+          - {label: "Headline", name: "headline", widget: "string"}
+          - {label: "Introduction", name: "intro", widget: "text"}
+          - {label: "Price", name: "price", widget: "string"}
+          - {label: "Payment terms", name: "investmentNote", widget: "string"}
+          - {label: "Videos", name: "pieces", widget: "string"}
+          - {label: "Release weeks", name: "weeks", widget: "string"}
+          - {label: "Planned shoots", name: "shoots", widget: "string"}
+          - label: "Five core stories"
+            name: "chapters"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+          - {label: "Tailored pieces", name: "tailored", widget: "text"}
+          - {label: "What's included", name: "included", widget: "text"}
+          - {label: "Ongoing content", name: "nextStep", widget: "text"}
+
   - name: "packages"
     label: "Monthly Packages"
     files:
