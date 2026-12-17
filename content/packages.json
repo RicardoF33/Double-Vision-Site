@@ -3,27 +3,27 @@
     {
       "name": "Growth",
       "price": "£800",
-      "videography": "4 short form reels",
+      "videography": "4 short-form reels",
       "photography": "1 carousel",
-      "shootDays": "4 hour shoot",
+      "shootDays": "Up to 4 hours",
       "contentCall": "Monthly",
       "revisions": "1 round"
     },
     {
       "name": "Elevate",
-      "price": "£1000",
-      "videography": "6 short form reels",
+      "price": "£1,000",
+      "videography": "6 short-form reels",
       "photography": "2 carousels",
-      "shootDays": "8 hour shoot",
+      "shootDays": "Up to 8 hours",
       "contentCall": "Monthly",
       "revisions": "2 rounds"
     },
     {
       "name": "Accelerator",
-      "price": "£1500",
-      "videography": "8 short form reels",
+      "price": "£1,500",
+      "videography": "8 short-form reels",
       "photography": "2 carousels",
-      "shootDays": "12 hour shoot",
+      "shootDays": "Up to 12 hours",
       "contentCall": "Monthly",
       "revisions": "2 rounds"
     }
