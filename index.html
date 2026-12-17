@@ -187,6 +187,16 @@
   @media(max-width:700px){.nav-links.open{max-height:300px;}}
   @media(max-width:360px){.story-panel{padding:1.15rem;}.story-investment{padding:1.1rem;}.story-stats span{font-size:.8rem;}}
 
+  /* ---------- portfolio: signature offer reminder ---------- */
+  .portfolio-story-cta{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;margin-top:2rem;padding:clamp(1.3rem,4vw,2rem);background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-md);}
+  .portfolio-story-cta > div{min-width:0;}
+  .portfolio-story-cta .story-kicker{margin-bottom:.5rem;}
+  .portfolio-story-cta h3{font-size:clamp(1.45rem,3.5vw,2rem);letter-spacing:-.035em;line-height:1.2;margin-bottom:.5rem;}
+  .portfolio-story-cta p:not(.story-kicker){color:var(--grey-1);font-size:.95rem;}
+  .portfolio-story-cta .btn{border-color:var(--blue);color:var(--blue);text-align:center;flex-shrink:0;}
+  .portfolio-story-cta .btn:hover{background:var(--blue);color:#08131A;}
+  @media(max-width:700px){.portfolio-story-cta{flex-direction:column;align-items:flex-start;gap:1.2rem;}.portfolio-story-cta .btn{width:100%;white-space:normal;}}
+  
   /* ---------- services: packages ---------- */
   .pkg-grid{display:grid;gap:1rem;grid-template-columns:1fr;}
   @media (min-width:760px){.pkg-grid{grid-template-columns:repeat(3,1fr);}}
@@ -347,7 +357,7 @@
         </div>
         <div>
           <h3>What's included</h3>
-          <p class="story-detail" id="storyIncluded">Planning, interview questions, two shoots, editing, colour grading, sound design and up to two revision rounds. Travel within 20 miles of Gillingham included. Content is supplied ready to publish.</p>
+          <p class="story-detail" id="storyIncluded">Planning, interview questions, two shoots, editing, colour grading, sound design and up to two revision rounds. Aerial drone footage where suitable, subject to location, permissions and weather conditions. Travel within 20 miles of Gillingham included. Content is supplied ready to publish.</p>
         </div>
       </div>
       <div class="story-next">
@@ -366,6 +376,14 @@
       <p>A look at the kind of work Double Vision produces.</p>
     </div>
     <div class="port-grid" id="portGrid"></div>
+    <aside class="portfolio-story-cta" aria-labelledby="portfolioStoryHeadline">
+      <div>
+        <p class="story-kicker">The Brand Story Series</p>
+        <h3 id="portfolioStoryHeadline">Your story, told properly.</h3>
+        <p>Imagine what we could create for your business.</p>
+      </div>
+      <a class="btn btn-ghost" href="#brand-story">Discover the Brand Story Series <span aria-hidden="true">↗</span></a>
+    </aside>
   </div>
 </section>
 
