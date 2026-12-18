@@ -288,8 +288,91 @@
   }
   .modal-close:hover{border-color:var(--blue);color:var(--blue);}
 </style>
+<!-- Double Vision cinematic intro: preview only -->
+<style>
+  #dv-opening {display:none;}
+  html.dv-opening-active {overflow:hidden;}
+  html.dv-opening-active #dv-opening {
+    position:fixed; inset:0; z-index:2147483000; display:grid;
+    place-items:center; background:#000; color:#fff; opacity:1;
+    isolation:isolate; transition:opacity .28s ease-out;
+  }
+  html.dv-opening-active #dv-opening.dv-opening-exit {opacity:0; pointer-events:none;}
+  #dv-opening video {
+    display:block; width:min(64vw,610px); max-width:88vw; max-height:64dvh;
+    height:auto; object-fit:contain; border:0; background:#000;
+  }
+  #dv-opening-skip {
+    position:absolute; right:max(22px,env(safe-area-inset-right,0px));
+    bottom:max(23px,env(safe-area-inset-bottom,0px)); min-height:44px;
+    border:1px solid #343945; border-radius:4px; background:#08090c;
+    color:#c9cdd6; padding:11px 16px; cursor:pointer;
+    font:500 12px 'IBM Plex Sans',system-ui,sans-serif;
+    letter-spacing:.06em;
+  }
+  #dv-opening-skip:hover,#dv-opening-skip:focus-visible {color:#fff;border-color:#4dc0fb;outline:none;}
+  @media(max-width:640px) {
+    #dv-opening video {width:min(88vw,440px);max-height:55dvh;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html.dv-opening-active{overflow:auto}
+    html.dv-opening-active #dv-opening{display:none}
+  }
+</style>
+<script>
+(function(){
+  var html=document.documentElement, key='dv-opening-seen-v1';
+  if(location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if(sessionStorage.getItem(key)) return; } catch(e) {}
+  html.classList.add('dv-opening-active');
+  window.setTimeout(function(){html.classList.remove('dv-opening-active');},3250);
+})();
+</script>
 </head>
 <body>
+<div id="dv-opening" aria-label="Double Vision opening animation">
+  <video id="dv-opening-video" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+  <button type="button" id="dv-opening-skip">Skip intro</button>
+</div>
+<script>
+(function(){
+  var html=document.documentElement, intro=document.getElementById('dv-opening');
+  var video=document.getElementById('dv-opening-video'), skip=document.getElementById('dv-opening-skip');
+  if(!html.classList.contains('dv-opening-active')) {intro.remove(); return;}
+  var completed=false, started=false;
+  function finish(immediate){
+    if(completed) return;
+    completed=true;
+    clearTimeout(startDeadline);
+    clearTimeout(hardDeadline);
+    if(immediate){cleanup();return;}
+    intro.classList.add('dv-opening-exit');
+    setTimeout(cleanup,280);
+  }
+  function cleanup(){
+    video.pause(); video.removeAttribute('src'); video.load();
+    html.classList.remove('dv-opening-active');
+    intro.remove();
+  }
+  var startDeadline=setTimeout(function(){if(!started)finish(true);},500);
+  var hardDeadline=setTimeout(function(){finish(false);},2950);
+  skip.addEventListener('click',function(){finish(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')finish(false);});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)finish(true);});
+  video.addEventListener('playing',function(){
+    if(completed) return;
+    started=true; clearTimeout(startDeadline);
+    try{sessionStorage.setItem('dv-opening-seen-v1','1');}catch(e){}
+  },{once:true});
+  video.addEventListener('ended',function(){finish(false);},{once:true});
+  video.addEventListener('error',function(){finish(true);},{once:true});
+  video.muted=true;
+  video.src="/dv-intro.mp4";
+  var p=video.play();
+  if(p && p.catch)p.catch(function(){finish(true);});
+})();
+</script>
+
 
 <header class="nav">
   <div class="wrap nav-row">
