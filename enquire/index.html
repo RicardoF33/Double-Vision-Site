@@ -65,7 +65,7 @@ h2{font:700 clamp(26px,3.2vw,35px)/1.12 Space Grotesk,Inter,sans-serif;margin:0 
 <script>
 'use strict';
 const choices=[
- {id:'story',title:'Brand Story Series',desc:'Your story, told properly. 10 professionally produced videos. Two shoots. Four weeks.',price:'£1,500 · one-off',signature:true},
+ {id:'story',title:'Brand Story Series',desc:'Your story, told properly. 8 professionally produced videos. Two shoots. Four weeks.',price:'£1,500 · one-off',signature:true},
  {id:'retainer',title:'Monthly content partnership',desc:'Consistent short-form video and photography, every month.',price:'From £800/month'},
  {id:'bespoke',title:'Bespoke promotional video',desc:'A cinematic production shaped around your project.',price:'From £400'},
  {id:'event',title:'Fitness & event coverage',desc:'Capture the energy of your competition or event.',price:'From £400'},
@@ -76,7 +76,7 @@ const timeframe=['As soon as possible','Within the next month','In 1–3 months'
 const goals=['Build brand recognition','Generate more enquiries or sales','Showcase products or services','Build credibility and trust','Grow a social media audience','Promote an event or launch','Not sure / would like guidance'];
 const F=(id,label,type='text',required=true,extra={})=>({id,label,type,required,...extra});
 const routes={
- story:{title:'Your brand story',intro:'A few details to help us understand your business and plan the right next step.',offer:{price:'£1,500',label:'The Brand Story Series',desc:'10 professionally produced videos · Two planned shoots · Four-week release · £750 booking deposit'},fields:[
+ story:{title:'Your brand story',intro:'A few details to help us understand your business and plan the right next step.',offer:{price:'£1,500',label:'The Brand Story Series',desc:'8 professionally produced videos · Two planned shoots · Four-week release · £750 booking deposit'},fields:[
   F('business','What does your business do?','textarea',true,{wide:true,placeholder:'A short introduction to your brand, products or services.'}),
   F('goal','What would you most like to achieve?','select',true,{options:goals}),
   F('when','When would you like to start?','select',true,{options:timeframe}),
