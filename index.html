@@ -329,6 +329,30 @@
   window.setTimeout(function(){html.classList.remove('dv-opening-active');},3850);
 })();
 </script>
+<style>
+  /* Client reviews: one authentic review per slide, native touch scrolling. */
+  #reviews .section-head{margin-bottom:1.6rem;}
+  .dv-review-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;}
+  .dv-review-track::-webkit-scrollbar{display:none;}
+  .dv-review-card{min-width:0;scroll-snap-align:start;scroll-snap-stop:always;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:clamp(1.35rem,4vw,2.5rem);}
+  .dv-review-rating{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;}
+  .dv-review-stars{color:#F6C75D;font-size:1.4rem;letter-spacing:.12em;line-height:1;}
+  .dv-review-rating strong{color:var(--white);font-size:.95rem;}
+  .dv-review-card blockquote{margin:0;max-width:72ch;color:var(--grey-1);font-size:clamp(1.05rem,2.4vw,1.23rem);line-height:1.65;}
+  .dv-review-author{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:1.65rem;padding-top:1.2rem;}
+  .dv-review-author strong{display:block;color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:1.12rem;}
+  .dv-review-author small{display:block;color:var(--grey-1);font-size:.85rem;margin-top:.2rem;}
+  .dv-review-source{color:var(--blue);font-size:.92rem;}
+  .dv-review-source:hover{text-decoration:underline;}
+  .dv-review-controls{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;margin-top:1rem;}
+  .dv-review-controls[hidden]{display:none;}
+  .dv-review-controls button{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--panel);color:var(--white);font:inherit;font-size:1.2rem;cursor:pointer;}
+  .dv-review-controls button:not(:disabled):hover{border-color:var(--blue);color:var(--blue);}
+  .dv-review-controls button:disabled{opacity:.4;cursor:default;}
+  .dv-review-position{font-size:.88rem;color:var(--grey-1);min-width:3rem;text-align:center;}
+  @media(min-width:701px) and (max-width:960px){.nav-links{gap:1.05rem;}.nav-brand span{font-size:.85rem;}}
+  @media(max-width:700px){.nav-links.open{max-height:340px;}.dv-review-author{align-items:flex-start;flex-direction:column;gap:.8rem;}}
+</style>
 </head>
 <body>
 <div id="dv-opening" aria-label="Double Vision opening animation">
@@ -384,6 +408,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#brand-story">Brand Story</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#reviews">Reviews</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -468,6 +493,48 @@
     </aside>
   </div>
 </section>
+
+<section class="section" id="reviews" aria-labelledby="reviewsHeading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="reviewsHeading">What our clients say</h2>
+      <p>Real feedback from the brands we work with.</p>
+    </div>
+    <div class="dv-review-track" id="dvReviewTrack" role="region" aria-label="Client testimonials">
+      <article class="dv-review-card" aria-label="Review by Firzone">
+        <div class="dv-review-rating" aria-label="5 out of 5 stars"><span class="dv-review-stars" aria-hidden="true">★★★★★</span><strong aria-hidden="true">5.0 / 5</strong></div>
+        <blockquote>“Really pleased with the product/ugc videos which Ricardo has produced for our brand. Highly creative with great attention to detail. We will continue to use double vision videography for our products They are very professional with an amazing finished product every time. Guaranteed”</blockquote>
+        <div class="dv-review-author">
+          <div><strong>Firzone</strong><small>Google review · December 2026</small></div>
+          <a class="dv-review-source" href="https://www.google.com/maps/place/DoubleVisionVideography/data=!4m2!3m1!1s0x0:0xb8092836dfd4501c" target="_blank" rel="noopener noreferrer">View on Google ↗</a>
+        </div>
+      </article>
+      <!-- Add future genuine reviews as additional dv-review-card articles. -->
+    </div>
+    <div class="dv-review-controls" id="dvReviewControls" hidden>
+      <button type="button" id="dvReviewPrev" aria-label="Previous review" aria-controls="dvReviewTrack">←</button>
+      <span class="dv-review-position" id="dvReviewPosition" aria-live="polite"></span>
+      <button type="button" id="dvReviewNext" aria-label="Next review" aria-controls="dvReviewTrack">→</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var track=document.getElementById('dvReviewTrack'), controls=document.getElementById('dvReviewControls');
+  var cards=Array.from(track.querySelectorAll('.dv-review-card'));
+  if(cards.length<2)return;
+  var prev=document.getElementById('dvReviewPrev'),next=document.getElementById('dvReviewNext'),position=document.getElementById('dvReviewPosition');
+  var active=0; controls.hidden=false; track.tabIndex=0;
+  function offset(i){return cards[i].offsetLeft-cards[0].offsetLeft;}
+  function sync(){
+    active=cards.reduce(function(best,card,i){return Math.abs(offset(i)-track.scrollLeft)<Math.abs(offset(best)-track.scrollLeft)?i:best;},0);
+    prev.disabled=active===0;next.disabled=active===cards.length-1;position.textContent=(active+1)+' / '+cards.length;
+  }
+  function go(i){if(i>=0&&i<cards.length)track.scrollTo({left:offset(i),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+  prev.addEventListener('click',function(){go(active-1);});next.addEventListener('click',function(){go(active+1);});
+  track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
+})();
+</script>
 
 <section class="section" id="services">
   <div class="wrap">
